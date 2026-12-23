@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home · The World of Books</title>
+<meta name="claude:search" content="A multi-page website about books with book recommendations. Visitors can read an analysis of 20 famous books, sort and filter a book table, get picks from an AI advisor and chat with a book chatbot. Warm, minimalist library style with background music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">📚 The World of <span>Books</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="books.html">Books</a>
+    <a href="advisor.html">AI Advisor</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="music" title="AI-generated background music">
+    <button id="music-btn" aria-label="Play or pause music">▶</button>
+    <input id="music-volume" type="range" min="0" max="100" value="40" aria-label="Volume">
+    <small>Music</small>
+  </div>
+  <audio id="bg-music" src="music.mp3" loop></audio>
+</header>
+<main>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="badge">AI book recommendations</span>
+    <h1>Find your next favourite book</h1>
+    <p>Explore 20 famous books, see what the data says about them and let our AI Advisor choose a book for your mood.</p>
+    <a class="btn" href="advisor.html">Ask the AI Advisor</a>
+    <a class="btn light" href="books.html">Browse books</a>
+  </div>
+</section>
+
+<section>
+  <h2>What you can do here</h2>
+  <div class="grid">
+    <a class="card" href="analysis.html" style="text-decoration:none"><div class="icon">📊</div><h3>Read the analysis</h3><p>What our book data shows about genres, length and time.</p></a>
+    <a class="card" href="books.html" style="text-decoration:none"><div class="icon">📋</div><h3>Explore the table</h3><p>Sort, search, filter and save your favourite books.</p></a>
+    <a class="card" href="advisor.html" style="text-decoration:none"><div class="icon">🤖</div><h3>Get a recommendation</h3><p>The AI Advisor matches books to your mood and time.</p></a>
+    <a class="card" href="gallery.html" style="text-decoration:none"><div class="icon">🎨</div><h3>See the gallery</h3><p>AI-generated illustrations and an animation about reading.</p></a>
+  </div>
+</section>
+
+<section>
+  <h2>Our collection in numbers</h2>
+  <div class="stats" id="home-stats"></div>
+</section>
+
+<section class="text">
+  <h2>Why this project?</h2>
+  <p>Many students want to read more but do not know what to choose. There are millions of books, and a long list of titles can be confusing. Our website makes this choice easier: it collects famous books in one place, explains them simply and uses an AI agent and a chatbot to recommend a book in a few seconds.</p>
+  <p>The music button in the header plays calm AI-generated background music while you browse. The chat button in the corner opens BookBot.</p>
+</section>
+
+</main>
+<footer>
+  <div>© 2026 The World of Books · Parkhat Amina &amp; Tursyngali Zhanel</div>
+  <div>ICT (Information and Communication Technologies) · Narxoz University, School of Economics and Management · BBA Management</div>
+  <div><a href="#">Back to top ↑</a></div>
+</footer>
+
+<button id="chat-toggle" aria-label="Open chatbot">💬</button>
+<div id="chat-window">
+  <div class="chat-head">BookBot <small>Ask me about books and this website</small></div>
+  <div id="chat-messages"></div>
+  <div class="chat-quick">
+    <button>Recommend a book</button><button>Fantasy</button><button>Short books</button><button>How many books?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chat-text" type="text" placeholder="Type a message...">
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

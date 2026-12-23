@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analysis · The World of Books</title>
+<meta name="claude:search" content="A multi-page website about books with book recommendations. Visitors can read an analysis of 20 famous books, sort and filter a book table, get picks from an AI advisor and chat with a book chatbot. Warm, minimalist library style with background music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">📚 The World of <span>Books</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="books.html">Books</a>
+    <a href="advisor.html">AI Advisor</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="music" title="AI-generated background music">
+    <button id="music-btn" aria-label="Play or pause music">▶</button>
+    <input id="music-volume" type="range" min="0" max="100" value="40" aria-label="Volume">
+    <small>Music</small>
+  </div>
+  <audio id="bg-music" src="music.mp3" loop></audio>
+</header>
+<main>
+
+<div class="page-title">
+  <h1>What the data tells us</h1>
+  <p>An analysis of the 20 books in our collection: description, analysis and conclusions.</p>
+</div>
+
+<section class="text">
+  <h2>1. Description</h2>
+  <p>Our dataset contains 20 well-known books. For each book we recorded the title, author, year of first publication, genre, approximate number of pages and the moods it creates. The list mixes world classics, modern bestsellers, popular non-fiction and one Kazakh classic, <i>The Book of Words</i> by Abai Kunanbayev. The page numbers are approximate because they depend on the edition.</p>
+  <p>The same data is used everywhere on the website: in the table on the Books page, in the AI Advisor and in the chatbot. The numbers and the chart below are calculated from this data automatically.</p>
+</section>
+
+<section>
+  <h2>2. Books by genre</h2>
+  <div class="chart" id="genre-chart"></div>
+  <p class="note">The chart is drawn with JavaScript from the dataset.</p>
+</section>
+
+<section class="text">
+  <h2>3. Analysis</h2>
+  <p><b>Genres.</b> Classics are the largest group (4 books), followed by Philosophy (3 books). Most other genres have 2 books each, and Historical fiction has 1. This shows that the collection is balanced: a reader can find something in almost any genre.</p>
+  <p><b>Length.</b> The average book in our list has about 338 pages. Philosophy books are the shortest (about 144 pages on average): <i>The Little Prince</i> has only about 96 pages. <i>The Book Thief</i> (about 552 pages) and <i>Crime and Punishment</i> (about 545 pages) are the longest. Five books have fewer than 250 pages, so they can be finished in one or two evenings.</p>
+  <p><b>Time.</b> The books cover more than 200 years: from <i>Pride and Prejudice</i> (1813) to <i>Atomic Habits</i> (2018). Half of the list (10 books) was written in the 20th century, 4 in the 19th century and 6 in the 21st century. Interestingly, the 11 books published after 1950 are a little longer on average (about 360 pages) than the 9 older books (about 310 pages).</p>
+  <p><b>Moods.</b> “Thoughtful” is the most common mood (10 of 20 books), then “emotional” (6), “cozy” (5) and “adventurous” (5). So most famous books do not only entertain, they also make the reader think.</p>
+</section>
+
+<section class="text">
+  <h2>4. Conclusions</h2>
+  <p>Famous books are not always long or difficult. A quarter of our list can be read in one or two evenings, and short books like <i>The Little Prince</i> or <i>The Alchemist</i> are a good start for students who want to build a reading habit.</p>
+  <p>Because the books differ so much in genre, length and mood, one list for everybody does not work well. A recommendation should depend on the reader: their mood, favourite genre and free time. This is exactly how our AI Advisor works.</p>
+</section>
+
+</main>
+<footer>
+  <div>© 2026 The World of Books · Parkhat Amina &amp; Tursyngali Zhanel</div>
+  <div>ICT (Information and Communication Technologies) · Narxoz University, School of Economics and Management · BBA Management</div>
+  <div><a href="#">Back to top ↑</a></div>
+</footer>
+
+<button id="chat-toggle" aria-label="Open chatbot">💬</button>
+<div id="chat-window">
+  <div class="chat-head">BookBot <small>Ask me about books and this website</small></div>
+  <div id="chat-messages"></div>
+  <div class="chat-quick">
+    <button>Recommend a book</button><button>Fantasy</button><button>Short books</button><button>How many books?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chat-text" type="text" placeholder="Type a message...">
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

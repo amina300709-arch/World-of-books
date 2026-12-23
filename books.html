@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books · The World of Books</title>
+<meta name="claude:search" content="A multi-page website about books with book recommendations. Visitors can read an analysis of 20 famous books, sort and filter a book table, get picks from an AI advisor and chat with a book chatbot. Warm, minimalist library style with background music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">📚 The World of <span>Books</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="books.html">Books</a>
+    <a href="advisor.html">AI Advisor</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="music" title="AI-generated background music">
+    <button id="music-btn" aria-label="Play or pause music">▶</button>
+    <input id="music-volume" type="range" min="0" max="100" value="40" aria-label="Volume">
+    <small>Music</small>
+  </div>
+  <audio id="bg-music" src="music.mp3" loop></audio>
+</header>
+<main>
+
+<div class="page-title">
+  <h1>Book table</h1>
+  <p>Click a column name to sort. Use the search and the genre filter, mark favourites with ☆ and add your own book.</p>
+</div>
+
+<section>
+  <div class="table-tools">
+    <input id="search" type="text" placeholder="Search by title or author">
+    <select id="genre-filter">
+      <option value="all">All genres</option>
+      <option>Classic</option><option>Dystopian</option><option>Fantasy</option><option>Historical</option><option>Mystery</option>
+      <option>Non-fiction</option><option>Philosophy</option><option>Romance</option><option>Sci-fi</option>
+    </select>
+  </div>
+  <p class="note" id="counter"></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fav</th><th data-key="title" data-label="Title">Title</th><th data-key="author" data-label="Author">Author</th><th data-key="year" data-label="Year">Year</th><th data-key="genre" data-label="Genre">Genre</th><th data-key="pages" data-label="Pages">Pages</th></tr></thead>
+      <tbody id="book-rows"></tbody>
+    </table>
+  </div>
+  <p class="note">Page numbers are approximate and depend on the edition.</p>
+</section>
+
+<section>
+  <h2>Add a book</h2>
+  <form id="add-form" class="table-tools">
+    <input id="new-title" placeholder="Title" required>
+    <input id="new-author" placeholder="Author" required>
+    <input id="new-year" type="number" placeholder="Year" required>
+    <select id="new-genre"><option>Classic</option><option>Dystopian</option><option>Fantasy</option><option>Historical</option><option>Mystery</option><option>Non-fiction</option><option>Philosophy</option><option>Romance</option><option>Sci-fi</option></select>
+    <input id="new-pages" type="number" placeholder="Pages" required>
+    <button class="btn" type="submit">Add to table</button>
+  </form>
+</section>
+
+</main>
+<footer>
+  <div>© 2026 The World of Books · Parkhat Amina &amp; Tursyngali Zhanel</div>
+  <div>ICT (Information and Communication Technologies) · Narxoz University, School of Economics and Management · BBA Management</div>
+  <div><a href="#">Back to top ↑</a></div>
+</footer>
+
+<button id="chat-toggle" aria-label="Open chatbot">💬</button>
+<div id="chat-window">
+  <div class="chat-head">BookBot <small>Ask me about books and this website</small></div>
+  <div id="chat-messages"></div>
+  <div class="chat-quick">
+    <button>Recommend a book</button><button>Fantasy</button><button>Short books</button><button>How many books?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chat-text" type="text" placeholder="Type a message...">
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="table.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

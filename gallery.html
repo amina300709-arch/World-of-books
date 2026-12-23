@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery · The World of Books</title>
+<meta name="claude:search" content="A multi-page website about books with book recommendations. Visitors can read an analysis of 20 famous books, sort and filter a book table, get picks from an AI advisor and chat with a book chatbot. Warm, minimalist library style with background music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">📚 The World of <span>Books</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="books.html">Books</a>
+    <a href="advisor.html">AI Advisor</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="music" title="AI-generated background music">
+    <button id="music-btn" aria-label="Play or pause music">▶</button>
+    <input id="music-volume" type="range" min="0" max="100" value="40" aria-label="Volume">
+    <small>Music</small>
+  </div>
+  <audio id="bg-music" src="music.mp3" loop></audio>
+</header>
+<main>
+
+<div class="page-title">
+  <h1>Gallery</h1>
+  <p>Illustrations generated with AI image tools, and video and animation about the world of reading.</p>
+</div>
+
+<section>
+  <h2>AI-generated illustrations</h2>
+  <div class="gallery">
+    <figure><img src="ai1.jpg" alt="Magical library"><figcaption>A cozy magical library: AI-generated image</figcaption></figure>
+    <figure><img src="ai2.jpg" alt="Fantasy book"><figcaption>A fantasy world rising from a book: AI-generated image</figcaption></figure>
+    <figure><img src="ai3.jpg" alt="Reading in a cafe"><figcaption>Reading in a cozy cafe with snowy mountains outside: AI-generated image</figcaption></figure>
+    <figure><img src="ai4.jpg" alt="Robot librarian"><figcaption>A robot librarian recommends a book: AI-generated image</figcaption></figure>
+    <figure><img src="ai5.jpg" alt="Stack of books"><figcaption>Books, coffee and autumn: AI-generated image</figcaption></figure>
+    <figure><img src="ai6.jpg" alt="Library with floating books"><figcaption>A library where books fly: AI-generated image</figcaption></figure>
+  </div>
+</section>
+
+<section id="video-section">
+  <h2>AI video</h2>
+  <video id="ai-video" src="video.mp4" controls muted playsinline></video>
+</section>
+
+<section>
+  <h2>Animation: the book that reads itself</h2>
+  <div class="anim-wrap">
+    <div class="book">
+      <div class="left"><div class="line" style="top:30px"></div><div class="line" style="top:50px"></div><div class="line" style="top:70px"></div><div class="line" style="top:90px"></div></div>
+      <div class="right"><div class="line" style="top:30px"></div><div class="line" style="top:50px"></div><div class="line" style="top:70px"></div></div>
+      <div class="page"></div><div class="page"></div><div class="page"></div>
+    </div>
+  </div>
+  <p class="note">A CSS animation: the pages turn by themselves.</p>
+</section>
+<script>
+  // hide the video block if the video file is missing
+  document.getElementById("ai-video").addEventListener("error", function () {
+    document.getElementById("video-section").style.display = "none";
+  });
+</script>
+
+</main>
+<footer>
+  <div>© 2026 The World of Books · Parkhat Amina &amp; Tursyngali Zhanel</div>
+  <div>ICT (Information and Communication Technologies) · Narxoz University, School of Economics and Management · BBA Management</div>
+  <div><a href="#">Back to top ↑</a></div>
+</footer>
+
+<button id="chat-toggle" aria-label="Open chatbot">💬</button>
+<div id="chat-window">
+  <div class="chat-head">BookBot <small>Ask me about books and this website</small></div>
+  <div id="chat-messages"></div>
+  <div class="chat-quick">
+    <button>Recommend a book</button><button>Fantasy</button><button>Short books</button><button>How many books?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chat-text" type="text" placeholder="Type a message...">
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

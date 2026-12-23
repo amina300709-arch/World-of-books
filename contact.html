@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact · The World of Books</title>
+<meta name="claude:search" content="A multi-page website about books with book recommendations. Visitors can read an analysis of 20 famous books, sort and filter a book table, get picks from an AI advisor and chat with a book chatbot. Warm, minimalist library style with background music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">📚 The World of <span>Books</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="books.html">Books</a>
+    <a href="advisor.html">AI Advisor</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="music" title="AI-generated background music">
+    <button id="music-btn" aria-label="Play or pause music">▶</button>
+    <input id="music-volume" type="range" min="0" max="100" value="40" aria-label="Volume">
+    <small>Music</small>
+  </div>
+  <audio id="bg-music" src="music.mp3" loop></audio>
+</header>
+<main>
+
+<div class="page-title">
+  <h1>Contact us</h1>
+  <p>Have a book to suggest or a question about the project? Write to us.</p>
+</div>
+
+<section class="advisor">
+  <form id="contact-form" class="form card">
+    <label for="c-name">Your name</label>
+    <input id="c-name" required>
+    <label for="c-email">Your email</label>
+    <input id="c-email" type="email" required>
+    <label for="c-book">Your favourite book (optional)</label>
+    <input id="c-book">
+    <label for="c-msg">Message</label>
+    <textarea id="c-msg" rows="4" required></textarea>
+    <button class="btn" type="submit">Send message</button>
+    <p id="contact-result" class="form-result"></p>
+  </form>
+  <div class="card">
+    <h3>About the authors</h3>
+    <p>Parkhat Amina and Tursyngali Zhanel, first-year students at Narxoz University. This website is our final project for the ICT course.</p>
+    <br>
+    <h3>Tools we used</h3>
+    <p>HTML, CSS and JavaScript (with AI help), Google Gemini (images), Suno (music), Open Library API.</p>
+  </div>
+</section>
+<script>
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("c-name").value;
+    document.getElementById("contact-result").textContent = "Thank you, " + name + "! Your message has been sent.";
+    this.reset();
+  });
+</script>
+
+</main>
+<footer>
+  <div>© 2026 The World of Books · Parkhat Amina &amp; Tursyngali Zhanel</div>
+  <div>ICT (Information and Communication Technologies) · Narxoz University, School of Economics and Management · BBA Management</div>
+  <div><a href="#">Back to top ↑</a></div>
+</footer>
+
+<button id="chat-toggle" aria-label="Open chatbot">💬</button>
+<div id="chat-window">
+  <div class="chat-head">BookBot <small>Ask me about books and this website</small></div>
+  <div id="chat-messages"></div>
+  <div class="chat-quick">
+    <button>Recommend a book</button><button>Fantasy</button><button>Short books</button><button>How many books?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chat-text" type="text" placeholder="Type a message...">
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

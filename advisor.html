@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Advisor · The World of Books</title>
+<meta name="claude:search" content="A multi-page website about books with book recommendations. Visitors can read an analysis of 20 famous books, sort and filter a book table, get picks from an AI advisor and chat with a book chatbot. Warm, minimalist library style with background music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">📚 The World of <span>Books</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="books.html">Books</a>
+    <a href="advisor.html">AI Advisor</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="music" title="AI-generated background music">
+    <button id="music-btn" aria-label="Play or pause music">▶</button>
+    <input id="music-volume" type="range" min="0" max="100" value="40" aria-label="Volume">
+    <small>Music</small>
+  </div>
+  <audio id="bg-music" src="music.mp3" loop></audio>
+</header>
+<main>
+
+<div class="page-title">
+  <h1>AI Book Advisor</h1>
+  <p>Tell the agent how you feel and how much time you have. It checks every book in our data and explains its choice.</p>
+</div>
+
+<section class="advisor">
+  <form id="advisor-form" class="form card">
+    <label for="mood">Your mood</label>
+    <select id="mood">
+      <option value="any">Any</option><option value="cozy">Cozy</option><option value="adventurous">Adventurous</option>
+      <option value="thoughtful">Thoughtful</option><option value="romantic">Romantic</option><option value="thrilling">Thrilling</option>
+      <option value="motivated">Motivated</option><option value="emotional">Emotional</option><option value="dark">Dark</option>
+    </select>
+    <label for="genre">Genre</label>
+    <select id="genre">
+      <option value="any">Any</option><option>Classic</option><option>Dystopian</option><option>Fantasy</option><option>Historical</option>
+      <option>Mystery</option><option>Non-fiction</option><option>Philosophy</option><option>Romance</option><option>Sci-fi</option>
+    </select>
+    <label for="length">Reading time</label>
+    <select id="length">
+      <option value="any">Any</option><option value="short">Short (under 250 pages)</option>
+      <option value="medium">Medium (250–400 pages)</option><option value="long">Long (over 400 pages)</option>
+    </select>
+    <label for="wish">Describe what you want (optional)</label>
+    <textarea id="wish" rows="3" placeholder="e.g. something calm and magical for the weekend"></textarea>
+    <button class="btn" type="submit">Get my recommendation</button>
+  </form>
+  <div id="advice"><div class="card"><p>Your recommendations will appear here.</p></div></div>
+</section>
+
+<section>
+  <h2>Search any book (Open Library API)</h2>
+  <p class="sub">The agent connects to the free Open Library API and finds books, authors and covers from a database of millions of books.</p>
+  <form id="api-form" class="table-tools">
+    <input id="api-query" type="text" placeholder="Type a title, author or topic, e.g. Abai" style="flex:1; min-width:220px">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <p id="api-status" class="note"></p>
+  <div id="api-results" class="api-results"></div>
+</section>
+
+</main>
+<footer>
+  <div>© 2026 The World of Books · Parkhat Amina &amp; Tursyngali Zhanel</div>
+  <div>ICT (Information and Communication Technologies) · Narxoz University, School of Economics and Management · BBA Management</div>
+  <div><a href="#">Back to top ↑</a></div>
+</footer>
+
+<button id="chat-toggle" aria-label="Open chatbot">💬</button>
+<div id="chat-window">
+  <div class="chat-head">BookBot <small>Ask me about books and this website</small></div>
+  <div id="chat-messages"></div>
+  <div class="chat-quick">
+    <button>Recommend a book</button><button>Fantasy</button><button>Short books</button><button>How many books?</button>
+  </div>
+  <div class="chat-input">
+    <input id="chat-text" type="text" placeholder="Type a message...">
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="advisor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
