@@ -8,22 +8,58 @@
   });
 })();
 
-// 2. Background music (AI-generated, Suno) with play/pause and volume
+// 2. Background music (AI-generated, Suno) with play/pause and volume.
+// The music remembers its state, so it continues on the next page.
 const music = document.getElementById("bg-music");
 const musicBtn = document.getElementById("music-btn");
 const volume = document.getElementById("music-volume");
+
+function saveMusic() {
+  try {
+    localStorage.setItem("musicOn", music.paused ? "no" : "yes");
+    localStorage.setItem("musicTime", music.currentTime);
+    localStorage.setItem("musicVolume", volume.value);
+  } catch (e) {}
+}
+
+function playMusic() {
+  return music.play().then(function () { musicBtn.textContent = "❚❚"; saveMusic(); });
+}
+
 if (music && musicBtn) {
-  music.volume = 0.4;
+  let savedOn = "no", savedTime = 0, savedVolume = 40;
+  try {
+    savedOn = localStorage.getItem("musicOn") || "no";
+    savedTime = Number(localStorage.getItem("musicTime")) || 0;
+    savedVolume = Number(localStorage.getItem("musicVolume") || 40);
+  } catch (e) {}
+  volume.value = savedVolume;
+  music.volume = savedVolume / 100;
+  music.currentTime = savedTime;
+
+  // continue the music from the previous page
+  if (savedOn === "yes") {
+    playMusic().catch(function () {
+      // the browser blocked autoplay: start again on the first tap anywhere
+      document.addEventListener("click", function resume(e) {
+        if (e.target !== musicBtn) playMusic().catch(function () {});
+        document.removeEventListener("click", resume);
+      });
+    });
+  }
+
   musicBtn.addEventListener("click", function () {
     if (music.paused) {
-      music.play().then(function () { musicBtn.textContent = "❚❚"; })
-        .catch(function () { musicBtn.title = "Music file not found"; });
+      playMusic().catch(function () { musicBtn.title = "Music file not found"; });
     } else {
       music.pause();
       musicBtn.textContent = "▶";
+      saveMusic();
     }
   });
-  volume.addEventListener("input", function () { music.volume = volume.value / 100; });
+  volume.addEventListener("input", function () { music.volume = volume.value / 100; saveMusic(); });
+  window.addEventListener("pagehide", saveMusic);
+  setInterval(function () { if (!music.paused) saveMusic(); }, 1000);
 }
 
 // 3. Chatbot window (rule-based, uses the BOOKS dataset)
