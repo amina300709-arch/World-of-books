@@ -85,9 +85,22 @@ async function searchApi() {
     data.docs.forEach(function (d) {
       const div = document.createElement("div");
       div.className = "api-book";
-      const img = document.createElement("img");
-      img.alt = d.title;
-      if (d.cover_i) img.src = "https://covers.openlibrary.org/b/id/" + d.cover_i + "-M.jpg";
+      // book cover; if there is no cover or it cannot load, show a book icon instead
+      const noCover = function () {
+        const ph = document.createElement("div");
+        ph.textContent = "📖";
+        ph.style.cssText = "height:190px;border-radius:8px;margin-bottom:8px;background:#f3e3e1;display:flex;align-items:center;justify-content:center;font-size:56px;";
+        return ph;
+      };
+      let img;
+      if (d.cover_i) {
+        img = document.createElement("img");
+        img.alt = d.title;
+        img.src = "https://covers.openlibrary.org/b/id/" + d.cover_i + "-M.jpg";
+        img.onerror = function () { img.replaceWith(noCover()); };
+      } else {
+        img = noCover();
+      }
       const t = document.createElement("b");
       t.textContent = d.title;
       const a = document.createElement("div");
